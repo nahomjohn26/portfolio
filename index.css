@@ -115,12 +115,29 @@ main.container {
 
 .about-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(190px, 260px);
+    grid-template-areas: "photo copy";
+    grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
     align-items: center;
-    gap: 28px;
+    gap: 36px;
+}
+
+.about-copy {
+    grid-area: copy;
+}
+
+.about-intro h1 {
+    font-size: clamp(2rem, 4vw, 2.7rem);
+}
+
+.about-role {
+    margin: 0 0 16px;
+    color: #315f9b;
+    font-size: 1.1rem;
+    font-weight: bold;
 }
 
 .about-photo {
+    grid-area: photo;
     display: block;
     width: 100%;
     aspect-ratio: 4 / 5;
@@ -128,6 +145,39 @@ main.container {
     border-radius: 10px;
     object-fit: cover;
     object-position: center 40%;
+    box-shadow: 0 12px 28px rgba(35, 48, 68, 0.14);
+}
+
+.about-page .about-section {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #e1e7ef;
+    border-left: 4px solid #315f9b;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.skill-card {
+    padding: 16px;
+    border: 1px solid #e1e7ef;
+    border-radius: 8px;
+    background: white;
+}
+
+.skill-card h3 {
+    margin: 0 0 8px;
+    color: #315f9b;
+}
+
+.skill-card p {
+    margin: 0;
 }
 
 .about-section {
@@ -311,6 +361,9 @@ button:focus-visible {
 
     .about-intro {
         grid-template-columns: 1fr;
+        grid-template-areas:
+            "photo"
+            "copy";
     }
 
     .about-photo {
