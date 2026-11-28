@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የኢትዮጵያ ጣዕም | ምግብ ዝርዝር</title>
+    <link rel="stylesheet" href="ethiopian-menu.css">
+    <script src="ethiopian-menu.js" defer></script>
+</head>
+<body>
+    <nav class="portfolio-navbar" aria-label="Portfolio navigation">
+        <div class="portfolio-navbar-inner">
+            <a class="portfolio-brand" href="index.html">Nahom</a>
+            <ul class="portfolio-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="ethiopian-menu.html" aria-current="page" aria-label="የኢትዮጵያ ምግብ ቤት"><span aria-hidden="true">🍽️</span> <span lang="am">ምግብ ቤት</span></a></li>
+                <li><a href="learning.html">Learn</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="site-header">
+        <a class="brand" href="index.html">የኢትዮጵያ ጣዕም</a>
+        <nav aria-label="ዋና ማውጫ">
+            <a href="#menu">ምናሌ</a>
+            <a href="#order">ትዕዛዝ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">ባህላዊ የኢትዮጵያ ምግብ</p>
+            <h1>ወደ ኢትዮጵያ ጣዕም እንኳን ደህና መጡ</h1>
+            <p>የሚወዷቸውን ባህላዊ ምግቦች ይምረጡ።</p>
+            <p class="english-intro" lang="en">Explore Ethiopian favorites and add a dish to your sample order.</p>
+            <a class="hero-button" href="#menu">ምናሌውን ይመልከቱ</a>
+        </section>
+
+        <section id="menu" class="menu-section" aria-labelledby="menu-title">
+            <div class="section-heading">
+                <p class="eyebrow">የቤታችን ምርጥ ምግቦች</p>
+                <h2 id="menu-title">የምግብ ምናሌ</h2>
+                <p>ዋጋዎቹ ለማሳያ ብቻ ናቸው።</p>
+            </div>
+            <div id="menu-grid" class="menu-grid"></div>
+        </section>
+
+        <section id="order" class="order-panel" aria-labelledby="order-title">
+            <div>
+                <p class="eyebrow">የእርስዎ ምርጫ</p>
+                <h2 id="order-title">የትዕዛዝ ዝርዝር</h2>
+                <p id="order-count" aria-live="polite">ምግብ አልመረጡም።</p>
+                <ul id="order-items" class="order-items"></ul>
+                <p class="total-row"><strong>ጠቅላላ:</strong> <span id="order-total">0 ብር</span></p>
+                <p id="order-status" class="status-message" role="status" aria-live="polite"></p>
+            </div>
+            <p class="demo-note">ይህ የማሳያ ገጽ ነው። የተመረጡት ምግቦች ወደ ምግብ ቤት አይላኩም።</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>የኢትዮጵያ ጣዕም</p>
+        <a href="index.html" lang="en">Back to Nahom's portfolio</a>
+    </footer>
+
+    <script id="menu-data" type="application/json">
+        [
+            {
+                "id": "doro-wot",
+                "nameAm": "ዶሮ ወጥ",
+                "nameEn": "Doro Wot",
+                "descriptionAm": "በቅመም የተዘጋጀ የዶሮ ወጥ ከእንጀራ ጋር።",
+                "descriptionEn": "Spiced chicken stew served with injera.",
+                "image": "dero.jpg",
+                "price": 420
+            },
+            {
+                "id": "shiro-wot",
+                "nameAm": "ሽሮ ወጥ",
+                "nameEn": "Shiro Wot",
+                "descriptionAm": "ከሽሮ ዱቄት፣ ሽንኩርት እና ቅመም የተዘጋጀ ወጥ።",
+                "descriptionEn": "A savory stew made with chickpea flour, onion, and spices.",
+                "image": "shiro.jpg",
+                "price": 240
+            },
+            {
+                "id": "tibs",
+                "nameAm": "ጥብስ",
+                "nameEn": "Tibs",
+                "descriptionAm": "በሽንኩርት እና ቅመም የተጠበሰ ሥጋ።",
+                "descriptionEn": "Sautéed meat with onion and spices.",
+                "image": "tibs.jpg",
+                "price": 480
+            },
+            {
+                "id": "beyaynetu",
+                "nameAm": "በያይነቱ",
+                "nameEn": "Beyaynetu",
+                "descriptionAm": "የተለያዩ የአትክልት ወጦች ከእንጀራ ጋር።",
+                "descriptionEn": "A variety of vegetable stews served with injera.",
+                "image": "beyeaynetu.jpg",
+                "price": 320
+            },
+            {
+                "id": "misir-wot",
+                "nameAm": "ምስር ወጥ",
+                "nameEn": "Misir Wot",
+                "descriptionAm": "በቅመም የተዘጋጀ የምስር ወጥ።",
+                "descriptionEn": "A spiced red lentil stew.",
+                "image": "misr.jpg",
+                "price": 230
+            },
+            {
+                "id": "firfir",
+                "nameAm": "ፍርፍር",
+                "nameEn": "Firfir",
+                "descriptionAm": "የተቆረጠ እንጀራ ከቅመም ወጥ ጋር የተቀላቀለ።",
+                "descriptionEn": "Pieces of injera mixed with a seasoned sauce.",
+                "image": "firfr.jpg",
+                "price": 290
+            },
+            {
+                "id": "gomen",
+                "nameAm": "ጎመን",
+                "nameEn": "Gomen",
+                "descriptionAm": "በቅመም የተዘጋጀ የቅጠል አትክልት ምግብ።",
+                "descriptionEn": "Seasoned Ethiopian greens.",
+                "image": "ጎመን.jpg",
+                "price": 220
+            },
+            {
+                "id": "kitfo",
+                "nameAm": "ክትፎ",
+                "nameEn": "Kitfo",
+                "descriptionAm": "በቅመም የተዘጋጀ የተፈጨ ሥጋ።",
+                "descriptionEn": "Minced beef prepared with Ethiopian spices.",
+                "image": "kitfo.jpg",
+                "price": 550
+            },
+            {
+                "id": "dulet",
+                "nameAm": "ዱለት",
+                "nameEn": "Dulet",
+                "descriptionAm": "የተፈጨ ሥጋ ከቅመም ጋር የሚዘጋጅ ባህላዊ ምግብ።",
+                "descriptionEn": "A traditional dish of minced meat with spices.",
+                "image": "dulot.jpg",
+                "price": 390
+            },
+            {
+                "id": "genfo",
+                "nameAm": "ገንፎ",
+                "nameEn": "Genfo",
+                "descriptionAm": "ከገብስ ወይም ከስንዴ ዱቄት የሚዘጋጅ ባህላዊ ቁርስ።",
+                "descriptionEn": "A traditional porridge made with barley or wheat flour.",
+                "image": "genfo.jpg",
+                "price": 180
+            }
+        ]
+    </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn | Nahom's Portfolio</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="site-name" href="index.html">Nahom</a>
+            <nav aria-label="Main navigation">
+                <ul class="site-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="ethiopian-menu.html" aria-label="የኢትዮጵያ ምግብ ቤት"><span aria-hidden="true">🍽️</span> ምግብ ቤት</a></li>
+                    <li><a href="learning.html" aria-current="page">Learn</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <p class="eyebrow">Learning hub</p>
+            <h1>Nahom's programming guide</h1>
+            <p>Use this page as a roadmap and a set of notes. Learn one idea, try it yourself, and build small projects.
+                You do not need to memorize everything.</p>
+
+            <nav class="guide-toc" aria-label="Learning guide contents">
+                <a href="#open-the-site">Open the site</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#web-basics">Web basics</a>
+                <a href="#practice">Practice projects</a>
+                <a href="#debugging">Debugging</a>
+                <a href="#resources">Resources</a>
+            </nav>
+        </section>
+
+        <section class="card guide-section" id="open-the-site">
+            <h2>How to open this site with Live Server</h2>
+            <ol class="checklist">
+                <li>Open VS Code and choose <strong>File &gt; Open Folder</strong>. Select the folder that contains this
+                    site's HTML files, including <code>index.html</code> and <code>learning.html</code>.</li>
+                <li>If you do not have it yet, open the Extensions view in VS Code, search for <strong>Live
+                        Server</strong>, and install the extension.</li>
+                <li>In the Explorer, right-click <code>index.html</code> and choose <strong>Open with Live
+                        Server</strong>. You can also use the <strong>Go Live</strong> button in the VS Code status bar.
+                </li>
+                <li>Your browser opens the site. Select <strong>Learn</strong> in the navigation to open this guide.
+                    When you save a file, Live Server refreshes the browser.</li>
+            </ol>
+            <p>If you do not see “Open with Live Server,” check that the correct project folder is open and that the
+                extension is installed and enabled.</p>
+        </section>
+
+        <section class="card guide-section" id="roadmap">
+            <h2>A beginner's roadmap</h2>
+            <p>Follow these stages in order, but take as long as you need. Move on when you can make a small example
+                without copying every line.</p>
+            <ol class="checklist">
+                <li><strong>Understand the web.</strong> Learn what a browser does, how a web page is made of files, and
+                    how HTML, CSS, and JavaScript work together.</li>
+                <li><strong>Learn HTML.</strong> Structure a page with headings, paragraphs, links, lists, images, and
+                    semantic elements such as <code>header</code>, <code>main</code>, and <code>footer</code>.</li>
+                <li><strong>Learn CSS.</strong> Style text and colors, understand spacing and the box model, then
+                    arrange content with Flexbox or Grid and make it work on small screens.</li>
+                <li><strong>Learn JavaScript basics.</strong> Practice variables, values, conditions, loops, functions,
+                    arrays, and objects.</li>
+                <li><strong>Make pages interactive.</strong> Use JavaScript to find HTML elements, listen for events
+                    such as clicks, and update the page.</li>
+                <li><strong>Learn developer tools.</strong> Use browser DevTools to inspect a page and read errors.
+                    Learn Git to save changes and GitHub to share projects.</li>
+                <li><strong>Build and improve projects.</strong> Start small, finish a first version, ask for feedback,
+                    and make one improvement at a time.</li>
+            </ol>
+        </section>
+
+        <section class="card guide-section" id="web-basics">
+            <h2>Three building blocks of a web page</h2>
+            <div class="guide-grid">
+                <article class="guide-card">
+                    <h3>HTML: the structure</h3>
+                    <p>HTML describes what each piece of content is. Use meaningful elements so people and browsers can
+                        understand the page.</p>
+                    <pre><code>&lt;main&gt; &lt;h1&gt;My first page&lt;/h1&gt; &lt;p&gt;I am learning to code.&lt;/p&gt; &lt;/main&gt;</code></pre>
+                    <p><strong>Try:</strong> Change the heading and add a link to another page.</p>
+                </article>
+
+                <article class="guide-card">
+                    <h3>CSS: the appearance</h3>
+                    <p>CSS selects HTML elements and controls how they look: color, size, spacing, layout, and how a
+                        page responds to different screens.</p>
+                    <pre><code>.card {
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+}</code></pre>
+                    <p><strong>Try:</strong> Change the padding and background color, then refresh the page.</p>
+                </article>
+
+                <article class="guide-card">
+                    <h3>JavaScript: the behavior</h3>
+                    <p>JavaScript lets a page respond to actions. A button click is an event; your code can listen for
+                        it and update the page.</p>
+                    <pre><code>const button = document.querySelector("#hello-button");
+
+button.addEventListener("click", function () {
+    alert("Hello!");
+});</code></pre>
+                    <p><strong>Try:</strong> Add a button with the matching <code>id</code> in your HTML, then change
+                        the message.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="card guide-section">
+            <h2>Important ideas to practice</h2>
+            <div class="guide-grid">
+                <article class="guide-card">
+                    <h3>Values and variables</h3>
+                    <p>A value is information, such as text or a number. A variable gives that information a name so
+                        your program can use it.</p>
+                    <pre><code>const studentName = "Nahom";
+let points = 0;</code></pre>
+                    <p>Use <code>const</code> when you will not reassign the variable. Use <code>let</code> when its
+                        value needs to change.</p>
+                </article>
+                <article class="guide-card">
+                    <h3>Conditions and loops</h3>
+                    <p>A condition chooses what to do. A loop repeats an action, which is useful when working through a
+                        list.</p>
+                    <pre><code>if (points &gt;= 10) {
+    console.log("Goal reached!");
+}</code></pre>
+                </article>
+                <article class="guide-card">
+                    <h3>Functions</h3>
+                    <p>A function is a named set of steps that can be used again. Give it a clear name and keep it
+                        focused on one job.</p>
+                    <pre><code>function greet(name) {
+    return "Hello, " + name;
+}</code></pre>
+                </article>
+                <article class="guide-card">
+                    <h3>Accessibility and responsive design</h3>
+                    <p>Use headings in order, descriptive link text, labels for form fields, and text alternatives for
+                        meaningful images. Check that the page is usable on a phone and with a keyboard.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="card guide-section">
+            <h2>Where to go after the basics</h2>
+            <p>Once you can build small pages and interactive features, explore one area at a time:</p>
+            <ul class="checklist">
+                <li><strong>Deeper JavaScript:</strong> break programs into modules, work with JSON data, and learn how
+                    asynchronous code works.</li>
+                <li><strong>Web requests and APIs:</strong> learn how a browser requests data from another service and
+                    how to handle loading or error states.</li>
+                <li><strong>Testing:</strong> check that important features keep working when you make changes.</li>
+                <li><strong>Back-end development:</strong> learn how servers process requests and how databases store
+                    information.</li>
+                <li><strong>Computer science foundations:</strong> practice algorithms, data structures, and explaining
+                    a solution step by step.</li>
+                <li><strong>Publishing:</strong> learn how to put a finished website online and keep its files
+                    organized.</li>
+            </ul>
+            <p>These are later steps. A strong foundation and a few finished projects are more useful than rushing
+                through many advanced topics.</p>
+        </section>
+
+        <section class="card guide-section" id="practice">
+            <h2>Project ideas: learn by making</h2>
+            <p>Choose an idea that feels interesting. Make a basic version first; add extra features after it works.</p>
+            <div class="guide-grid">
+                <article class="guide-card">
+                    <h3>1. Personal profile</h3>
+                    <p>Make a page with a short introduction, interests, and links between pages. Practice semantic HTML
+                        and basic CSS.</p>
+                </article>
+                <article class="guide-card">
+                    <h3>2. Study timetable</h3>
+                    <p>Show a weekly schedule with clear headings and a layout that fits a phone screen. Practice CSS
+                        Grid or Flexbox.</p>
+                </article>
+                <article class="guide-card">
+                    <h3>3. Quiz</h3>
+                    <p>Show a question, let someone choose an answer, and display whether it is correct. Practice
+                        conditions, events, and updating the page.</p>
+                </article>
+                <article class="guide-card">
+                    <h3>4. To-do list</h3>
+                    <p>Add tasks, mark them complete, and remove them. Practice forms, arrays, objects, and functions.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="card guide-section" id="debugging">
+            <h2>How to solve a coding problem</h2>
+            <ol class="checklist">
+                <li>Describe what you expected to happen and what actually happened.</li>
+                <li>Read the browser's error message. It often points to the file and line with a problem.</li>
+                <li>Check small details: spelling, quotes, brackets, file names, and whether the CSS or JavaScript file
+                    is linked.</li>
+                <li>Change one thing at a time, then test again. This helps you learn which change mattered.</li>
+                <li>If you are stuck, make the problem smaller. Test one button, one style rule, or one function by
+                    itself.</li>
+                <li>When asking for help, share the error and the smallest code example that shows the problem. Never
+                    share passwords or private keys.</li>
+            </ol>
+            <p>Finding and fixing mistakes is a normal part of programming. It is not a sign that you are bad at it.</p>
+        </section>
+
+        <section class="card guide-section">
+            <h2>A simple study routine</h2>
+            <ul class="checklist">
+                <li>Pick one small goal, such as “add a heading and style it.”</li>
+                <li>Read or watch one lesson, then close it and try to recreate the idea yourself.</li>
+                <li>Change the example: use different text, colors, or data so you understand what each part does.</li>
+                <li>Write down what you learned and one question to explore next.</li>
+                <li>Save a working version before experimenting. Git can help you keep a history of changes.</li>
+            </ul>
+        </section>
+
+        <section class="card guide-section" id="resources">
+            <h2>Learning materials</h2>
+            <h3>YouTube learning materials</h3>
+            <p>Start with the editor, then learn the web technologies in order. Pause often and type the examples
+                yourself.</p>
+            <ol class="resource-list">
+                <li><a class="youtube-resource" href="https://www.youtube.com/watch?v=WPqXP_kLzpo" target="_blank"
+                        rel="noopener noreferrer"><span class="youtube-icon" aria-hidden="true">▶</span>Visual Studio
+                        Code Crash Course</a> by freeCodeCamp.org — get comfortable with the editor before you start
+                    coding.</li>
+                <li><a class="youtube-resource" href="https://www.youtube.com/watch?v=qz0aGYrrlhU" target="_blank"
+                        rel="noopener noreferrer"><span class="youtube-icon" aria-hidden="true">▶</span>HTML Tutorial
+                        for Beginners: HTML Crash Course</a> by Programming with Mosh — start with the structure and
+                    content of a web page.</li>
+                <li><a class="youtube-resource"
+                        href="https://www.youtube.com/watch?v=UB1O30fR-EE&amp;list=PLillGF-RfqbYeckUaD1z6nviTp31GLTH8"
+                        target="_blank" rel="noopener noreferrer"><span class="youtube-icon"
+                            aria-hidden="true">▶</span>Traversy Media HTML Crash Course playlist</a> — follow along
+                    with another HTML introduction.</li>
+                <li><a class="youtube-resource" href="https://www.youtube.com/watch?v=yfoY53QXEnI" target="_blank"
+                        rel="noopener noreferrer"><span class="youtube-icon" aria-hidden="true">▶</span>CSS Crash
+                        Course For Absolute Beginners</a> by Traversy Media — learn how to style your HTML page.</li>
+                <li><a class="youtube-resource" href="https://www.youtube.com/watch?v=PkZNo7MFNFg" target="_blank"
+                        rel="noopener noreferrer"><span class="youtube-icon" aria-hidden="true">▶</span>Learn
+                        JavaScript - Full Course for Beginners</a> by freeCodeCamp.org — learn programming basics
+                    and add behavior to pages.</li>
+            </ol>
+            <h3>Make a practice folder and files</h3>
+            <p>Create a new folder for practice, open that folder in VS Code, and make these three files inside it:</p>
+            <pre><code>my-first-website/
+    index.html
+    style.css
+    script.js</code></pre>
+            <p><code>index.html</code> contains the page structure, <code>style.css</code> controls its appearance, and
+                <code>script.js</code> adds interactions. Put these lines inside the <code>&lt;head&gt;</code> of your
+                HTML file to connect the CSS and JavaScript files:</p>
+            <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;script src="script.js" defer&gt;&lt;/script&gt;</code></pre>
+            <p>Use a separate practice folder so you can experiment without changing Nahom's portfolio files.</p>
+
+            <h3>Other free learning resources</h3>
+            <ul class="resource-list">
+                <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank"
+                        rel="noopener noreferrer">MDN Learn Web Development</a> — guided lessons and references for
+                    HTML, CSS, and JavaScript.</li>
+                <li><a href="https://www.freecodecamp.org/learn/" target="_blank"
+                        rel="noopener noreferrer">freeCodeCamp</a> — interactive lessons and coding exercises.</li>
+                <li><a href="https://javascript.info/" target="_blank" rel="noopener noreferrer">The Modern JavaScript
+                        Tutorial</a> — detailed JavaScript explanations and examples.</li>
+                <li><a href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">GitHub Skills</a> —
+                    hands-on introductions to GitHub and collaboration.</li>
+            </ul>
+            <p>Pick one resource at a time. Practice what you learn instead of trying to finish every tutorial.</p>
+        </section>
+
+        <section class="card guide-section">
+            <h2>Keep personal information safe</h2>
+            <p>Before publishing a project, check that it does not reveal a home address, personal phone number, school
+                schedule, passwords, or secret API keys. Share only information you are comfortable making public.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Nahom's personal portfolio</p>
+        </div>
+    </footer>
+</body>
+
+</html>
