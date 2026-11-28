@@ -80,6 +80,53 @@ main.container {
     padding: 48px 32px;
 }
 
+.home-details {
+    margin-top: 24px;
+}
+
+.home-details h2,
+.content-card h2 {
+    color: #193554;
+}
+
+.home-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.home-feature {
+    padding: 18px;
+    border: 1px solid #e1e7ef;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.home-feature h3 {
+    margin-top: 0;
+    color: #193554;
+}
+
+.home-feature a {
+    color: #315f9b;
+    font-weight: bold;
+}
+
+.about-section {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e7ef;
+}
+
+.about-section h2 {
+    margin-top: 0;
+}
+
+.about-section li {
+    margin-bottom: 8px;
+}
+
 .intro {
     color: #315f9b;
     font-size: 1.2rem;
