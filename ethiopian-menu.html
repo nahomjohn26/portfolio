@@ -55,9 +55,21 @@
                 <p id="order-count" aria-live="polite">ምግብ አልመረጡም።</p>
                 <ul id="order-items" class="order-items"></ul>
                 <p class="total-row"><strong>ጠቅላላ:</strong> <span id="order-total">0 ብር</span></p>
+                <button id="place-order-button" class="order-button place-order-button" type="button" disabled>
+                    <span lang="am">ትዕዛዝ አስገባ</span>
+                    <span class="button-english-label" lang="en">Place sample order</span>
+                </button>
+                <p id="order-countdown" class="order-countdown" role="timer" aria-live="off" hidden>
+                    <time id="countdown-time" datetime="PT1M">1:00</time>
+                    <span lang="am">ትዕዛዝዎ በዚህ ጊዜ ውስጥ ዝግጁ ይሆናል።</span>
+                    <span class="english-countdown" lang="en">Your sample order will be ready when the timer ends.</span>
+                </p>
                 <p id="order-status" class="status-message" role="status" aria-live="polite"></p>
             </div>
-            <p class="demo-note">ይህ የማሳያ ገጽ ነው። የተመረጡት ምግቦች ወደ ምግብ ቤት አይላኩም።</p>
+            <p class="demo-note">
+                <span lang="am">ይህ የማሳያ ገጽ ነው። የተመረጡት ምግቦች ወደ ምግብ ቤት አይላኩም።</span>
+                <span class="english-demo-note" lang="en">Demo only: no real order is sent to a restaurant.</span>
+            </p>
         </section>
     </main>
 

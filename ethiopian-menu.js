@@ -3,8 +3,15 @@ const menuGrid = document.querySelector("#menu-grid");
 const orderItems = document.querySelector("#order-items");
 const orderCount = document.querySelector("#order-count");
 const orderTotal = document.querySelector("#order-total");
+const placeOrderButton = document.querySelector("#place-order-button");
+const orderCountdown = document.querySelector("#order-countdown");
+const countdownTime = document.querySelector("#countdown-time");
 const orderStatus = document.querySelector("#order-status");
 const selectedItems = new Map();
+const preparationTimeMs = 60 * 1000;
+let readyAt = 0;
+let countdownInterval;
+let orderPlaced = false;
 
 function createMenuCard(item) {
     const card = document.createElement("article");
@@ -43,6 +50,10 @@ function createMenuCard(item) {
     button.type = "button";
     button.textContent = "ወደ ትዕዛዝ ጨምር";
     button.addEventListener("click", function () {
+        if (orderPlaced) {
+            return;
+        }
+
         const quantity = selectedItems.get(item.id) || 0;
         selectedItems.set(item.id, quantity + 1);
         orderStatus.textContent = `${item.nameAm} ወደ ትዕዛዝ ዝርዝር ተጨመረ።`;
@@ -74,8 +85,42 @@ function updateOrder() {
 
     orderCount.textContent = `የተመረጡ ምግቦች: ${itemCount}`;
     orderTotal.textContent = `${total} ብር`;
+    placeOrderButton.disabled = itemCount === 0 || orderPlaced;
+}
+
+function updateCountdown() {
+    const remainingSeconds = Math.max(0, Math.ceil((readyAt - Date.now()) / 1000));
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = String(remainingSeconds % 60).padStart(2, "0");
+    countdownTime.textContent = `${minutes}:${seconds}`;
+    countdownTime.dateTime = `PT${minutes}M${seconds}S`;
+
+    if (remainingSeconds === 0) {
+        window.clearInterval(countdownInterval);
+        orderStatus.textContent = "ትዕዛዝዎ ዝግጁ ነው! Your sample order is ready!";
+        orderStatus.classList.add("is-ready");
+    }
 }
 
 for (const item of menuData) {
     menuGrid.append(createMenuCard(item));
 }
+
+placeOrderButton.addEventListener("click", function () {
+    if (selectedItems.size === 0 || orderPlaced) {
+        return;
+    }
+
+    orderPlaced = true;
+    readyAt = Date.now() + preparationTimeMs;
+    placeOrderButton.disabled = true;
+    menuGrid.querySelectorAll(".order-button").forEach(function (button) {
+        button.disabled = true;
+    });
+
+    orderStatus.classList.remove("is-ready");
+    orderStatus.textContent = "ትዕዛዝዎ ተቀብሏል። Your sample order is being prepared.";
+    orderCountdown.hidden = false;
+    updateCountdown();
+    countdownInterval = window.setInterval(updateCountdown, 1000);
+});

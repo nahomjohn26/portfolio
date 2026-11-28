@@ -249,6 +249,53 @@ main {
     width: 100%;
 }
 
+.order-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.order-button:disabled:hover {
+    transform: none;
+}
+
+.place-order-button {
+    margin-top: 12px;
+}
+
+.button-english-label {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: normal;
+}
+
+.order-countdown {
+    margin: 14px 0;
+    padding: 14px;
+    border-radius: 8px;
+    background: #f1ead9;
+    color: #193b2a;
+    text-align: center;
+}
+
+.order-countdown[hidden] {
+    display: none;
+}
+
+.order-countdown time {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 1.8rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: bold;
+}
+
+.english-countdown {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
 .order-panel {
     display: grid;
     grid-template-columns: 1fr minmax(220px, 0.7fr);
@@ -278,12 +325,24 @@ main {
     color: #315c3d;
 }
 
+.status-message.is-ready {
+    color: #193b2a;
+    font-weight: bold;
+}
+
 .demo-note {
     align-self: center;
     margin: 0;
     padding: 16px;
     border-radius: 8px;
     background: #f1ead9;
+}
+
+.english-demo-note {
+    display: block;
+    margin-top: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
 }
 
 .site-footer {
